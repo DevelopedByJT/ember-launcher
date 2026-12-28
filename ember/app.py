@@ -52,6 +52,7 @@ from ember.library import HIDDEN, GameFilter, GameModel, describe
 from ember.nexus import Nexus
 from ember.pad import Pad
 from ember.picker import Picker
+from ember.updates import Updates
 from ember.vault import Vault
 from ember.windows import WindowsGames
 
@@ -210,9 +211,10 @@ class Ember(QObject):
         self._heroic = Heroic(self, self._downloads)
         self._windows = WindowsGames(self, self._jobs)
         self._windows.changed.connect(self._refresh_windows)
-        self._nexus = Nexus(self, self._jobs)
+        self._nexus, self._updates = Nexus(self, self._jobs), Updates(self, self._jobs)
         self._hub = Hub(self, Background(1), self._previews)
         self._emulators.changed.connect(self._hub.changed)
+        self._nexus.changed.connect(self._hub.changed)
         self.libraryChanged.connect(self.lookedUp)
         self._jobs.run(secrets.load_all, self._keys_loaded)
         self.scan()
@@ -252,6 +254,7 @@ class Ember(QObject):
             self._vault.begin()
             self._emulators.refresh()
             self._nexus.begin()
+            self._updates.begin()
 
     def _describe(self, game, pictures):
         groups = [name for name, keys in self._groups.items() if game.key in keys]
@@ -643,6 +646,7 @@ class Ember(QObject):
     downloads = Property(QObject, lambda self: self._downloads, constant=True)
     heroic = Property(QObject, lambda self: self._heroic, constant=True)
     nexus = Property(QObject, lambda self: self._nexus, constant=True)
+    updates = Property(QObject, lambda self: self._updates, constant=True)
     backups = Property(QObject, lambda self: self._vault, constant=True)
     pad = Property(QObject, lambda self: self._pad, constant=True)
     extras = Property(QObject, lambda self: self._extras, constant=True)

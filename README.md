@@ -19,6 +19,17 @@ The first start takes a minute or two while it sets itself up. After that, open 
 
 Some extras, such as choosing artwork from SteamGridDB, need your own free key. Ember shows you where to get each one. Never share your keys.
 
+## Update it
+
+Ember tells you when there's a newer version. To get it:
+
+1. Close Ember.
+2. Download the new **Source code (zip)** and unzip it.
+3. Copy everything inside it over your old Ember folder, and choose to replace the files.
+4. Open Ember as usual.
+
+Your games, settings and sign-ins are kept somewhere else, so they stay as they are.
+
 ## Where things live
 
 | Want to change... | Open this file |
@@ -48,7 +59,7 @@ Some extras, such as choosing artwork from SteamGridDB, need your own free key. 
 | When the showcase starts | `ember/idle.py`, `ember/qml/Showcase.qml` |
 | Controller buttons, and how the highlight moves | `ember/pad.py` |
 | The on-screen keyboard | `ember/qml/Keyboard.qml` |
-| Looking for a newer Nexus | `ember/nexus.py` |
+| Looking for a newer Ember or Nexus | `ember/updates.py`, `ember/nexus.py` |
 | Helper programs and their fingerprints | `ember/tools.py` |
 | Windows games: options, add-ons, fixes | `ember/proton.py` |
 | Running a Windows game, its log and playtime | `ember/runner.py` |
@@ -71,7 +82,7 @@ Your settings are in `~/.config/ember-launcher`. Your history, pictures and Wind
 - **Pictures:** every download is checked to be a real picture before it's saved.
 - **Website links:** other sites could send SteamGridDB-style links too. Ember only accepts one within 30 minutes of you opening the site from a game's artwork page, and it can only change that game's pictures.
 - **The screens can't go online:** only `ember/net.py` can. Game names and descriptions are always shown as plain text, so nothing hidden in one can run or load anything.
-- **Newer Nexus notice:** once a day, Ember reads the public list of Nexus versions on GitHub. It never downloads or changes Nexus.
+- **Newer version notices:** once a day, Ember reads the public lists of Ember and Nexus versions on GitHub. It never downloads or changes either one by itself. Turn it off with the rest of the online info in Settings > Game info.
 - **Private folders:** other people who use this computer can't open Ember's folders.
 - **Other launchers:** their files are only read, never changed.
 - **Games brought in from Heroic:** Ember uses the same game folder, and its own copy of the saves. It never deletes these games. If you update one in Ember, that changes the shared game folder.

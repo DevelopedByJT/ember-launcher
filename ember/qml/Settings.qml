@@ -224,7 +224,7 @@ FocusScope {
                 title: "Game info"
                 SettingRow {
                     title: "Look up descriptions and artwork"
-                    detail: "Sends only the names of your games to Steam's store, HowLongToBeat and ProtonDB, and to IGDB if you add its keys."
+                    detail: "Sends only the names of your games to Steam's store, HowLongToBeat and ProtonDB, and to IGDB if you add its keys. Also checks once a day for a newer Ember or Nexus."
                     Toggle { setting: "online_info"; Accessible.name: parent.title }
                 }
                 SettingRow {
@@ -411,7 +411,12 @@ FocusScope {
             }
             Section {
                 title: "About"
-                SettingRow { title: "Ember"; detail: `Version ${ember.version}\nFree software under the GPL-3.0 licence. It comes with no warranty.` }
+                SettingRow {
+                    title: ember.updates.words ? "There's a newer Ember" : `Ember ${ember.version}`
+                    detail: ember.updates.words || "Free software under the GPL-3.0 licence. It comes with no warranty."
+                    Btn { visible: ember.updates.link !== ""; text: "Get it"; main: true; onClicked: ember.hub.open(ember.updates.link) }
+                    Btn { text: "Check for updates"; onClicked: ember.updates.check() }
+                }
                 SettingRow {
                     title: "Something not working?"
                     detail: "Copies what went wrong, ready to paste when you ask for help. Your name, keys and sign-ins are left out."

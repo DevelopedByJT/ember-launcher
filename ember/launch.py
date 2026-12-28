@@ -39,6 +39,7 @@ PAGES = [re.compile(pattern, re.ASCII) for pattern in (
     r"https://store\.epicgames\.com/en-US/(p/[\w-]{3,150}|free-games)?",
     r"https://www\.gog\.com/en/(game/\w{1,120})?",
     r"https://www\.xbox\.com/en-GB/(games/store/[a-z0-9-]{1,100}/[0-9A-Z]{12}|xbox-game-pass/pc-game-pass)",
+    r"https://github\.com/DevelopedByJT/ember-launcher/releases/tag/v\d{1,3}\.\d{1,3}\.\d{1,3}",
     r"https://github\.com/domsvoboda/nexus-launcher/releases/tag/native-v\d{1,3}\.\d{1,3}\.\d{1,3}",
     r"https://lutris\.net/games(\?q=[\w.+-]{1,60})?",
     r"https://www\.protondb\.com/app/\d{1,10}",

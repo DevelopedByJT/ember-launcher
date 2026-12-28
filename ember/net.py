@@ -36,7 +36,7 @@ SITES = {
     "images-eds-ssl.xboxlive.com",
     # Helper programs. Their fingerprints are checked too (see tools.py).
     "github.com",
-    "api.github.com",  # is there a newer Nexus?
+    "api.github.com",  # is there a newer Ember or Nexus?
     "release-assets.githubusercontent.com",
 }
 SITE_ENDINGS = (".steamstatic.com", ".steamgriddb.com", ".gog-statics.com")  # picture servers
