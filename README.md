@@ -2,6 +2,12 @@
 
 One launcher for every game on your Linux computer. It brings Steam, Epic, GOG, Amazon, Heroic, Lutris, Nexus, your own Windows games and emulators into one place, with a mouse, keyboard or controller.
 
+![Ember's Home page, with a big picture of the chosen game and a row of recently played games](docs/home.jpg)
+
+| Library | Achievements |
+|---|---|
+| ![One game's details in the Library: its description, how long it takes to beat, and time played](docs/library.jpg) | ![The Achievements page, with every game's progress and one game's list](docs/achievements.jpg) |
+
 ## What you need
 
 - Linux on an ordinary 64-bit PC (x86_64), with Python 3.13 or newer. It's made and tested on Kubuntu 26.10. Other systems should work, but haven't been tried.
@@ -122,6 +128,6 @@ Ember is free software. You can use it, share it and change it under the [GNU Ge
 
 ## Credits
 
-Ember isn't made by, or connected to, Valve, Epic Games, GOG, Amazon, Microsoft, Nintendo, SteamGridDB, HowLongToBeat, Heroic, Lutris or Nexus. Their names and logos belong to them, and are only used to show which launcher a game comes from.
+Ember isn't made by, or connected to, Valve, Epic Games, GOG, Amazon, Microsoft, Nintendo, SteamGridDB, HowLongToBeat, Heroic, Lutris or Nexus. Their names and logos belong to them, and are only used to show which launcher a game comes from. The games and artwork in the pictures above belong to their makers.
 
 It uses PySide6, keyring, SecretStorage and howlongtobeatpy, and downloads umu, legendary, gogdl, nile and Ludusavi when they're needed. The Inter font is included under the SIL Open Font License (`ember/assets/fonts/OFL.txt`).
