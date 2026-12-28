@@ -1,0 +1,4 @@
+PySide6_Essentials==6.12.1
+howlongtobeatpy==1.0.25
+keyring==25.7.0
+SecretStorage==3.5.0
